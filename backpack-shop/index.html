@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carry Co. Bags</title>
+<meta name="claude:search" content="A bag shop demo in HTML and CSS only. Visitors browse six drawn bags with prices and tick them to count items in their bag. Clean layout with colourful handbags, totes and backpacks.">
+<style>
+:root{--bg:#f3f1ee;--card:#fff;--ink:#231f2b;--line:#d9d4cd;--acc:#8a3b5c;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141c;--card:#231f2b;--ink:#efeaf2;--line:#3d3748;--acc:#e59ab8;--on:#17141c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17141c;--card:#231f2b;--ink:#efeaf2;--line:#3d3748;--acc:#e59ab8;--on:#17141c;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Verdana,sans-serif;counter-reset:n}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+header,section,main,footer{max-width:1000px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:inherit}
+section{text-align:center;padding-block:48px}
+h1{font-size:clamp(32px,6vw,54px);margin-bottom:10px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;text-align:center}
+.bag{width:130px;height:105px;margin:50px auto 20px;position:relative;background:var(--c);border-radius:10px 10px 22px 22px;box-shadow:inset 0 -14px #0002}
+.bag::before{content:"";position:absolute;left:30px;width:70px;height:45px;bottom:100%;border:8px solid var(--c);border-bottom:0;border-radius:40px 40px 0 0;filter:brightness(.75)}
+.bag::after{content:"";position:absolute;left:54px;top:26px;width:22px;height:14px;background:#e8c36a;border-radius:3px}
+.pack{width:105px;height:135px;margin-top:35px;border-radius:45px 45px 14px 14px}
+.pack::before{left:32px;width:42px;height:20px}
+.pack::after{left:18px;top:70px;width:69px;height:44px;background:#0003}
+.clutch{height:75px;width:150px;margin-top:65px;margin-bottom:35px}
+.clutch::before{display:none}
+.price{font-weight:bold;margin:4px 0 12px}
+input{position:absolute;opacity:0}
+label{display:inline-block;cursor:pointer;background:var(--acc);color:var(--on);border-radius:6px;padding:9px 18px}
+label::after{content:"Add to bag"}
+input:checked{counter-increment:n}
+input:checked+label{background:var(--ink);color:var(--card)}
+input:checked+label::after{content:"Added ✓ (remove)"}
+input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+.count{position:sticky;bottom:env(safe-area-inset-bottom,0);grid-column:1/-1;background:var(--ink);color:var(--card);padding:12px;border-radius:8px;text-align:center}
+.count::after{content:"Items in your bag: " counter(n)}
+footer{text-align:center;margin-top:24px}
+/* Photos from Unsplash, loaded online; the drawing shows if a photo fails */
+article{position:relative}
+article::after{content:"";position:absolute;top:0;left:0;right:0;height:194px;border-radius:10px 10px 0 0;background:var(--photo,none) center/cover no-repeat}
+article:nth-child(1){--photo:url("https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=70")}
+article:nth-child(2){--photo:url("https://images.unsplash.com/photo-1622560480654-d96214fdc887?w=600&q=70")}
+article:nth-child(3){--photo:url("https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&q=70")}
+article:nth-child(4){--photo:url("https://images.unsplash.com/photo-1680039211156-66c721b87625?w=600&q=70")}
+article:nth-child(5){--photo:url("https://images.unsplash.com/photo-1622260614153-03223fb72052?w=600&q=70")}
+article:nth-child(6){--photo:url("https://images.unsplash.com/photo-1547949003-9792a18a2601?w=600&q=70")}
+</style>
+</head>
+<body>
+<header><h2>Carry Co.</h2><nav><a href="#shop">Shop</a> · <a href="#contact">Contact</a></nav></header>
+<section><h1>A bag for every day</h1><p>Backpacks for college, work and travel, with free delivery.</p></section>
+<main id="shop">
+  <article><div class="bag" style="--c:#a4643a"></div><h3>Classic Black Backpack</h3><p class="price">₹1,999</p><input type="checkbox" id="b1"><label for="b1"></label></article>
+  <article><div class="bag" style="--c:#c9a978"></div><h3>Red Leather Backpack</h3><p class="price">₹799</p><input type="checkbox" id="b2"><label for="b2"></label></article>
+  <article><div class="bag pack" style="--c:#36597a"></div><h3>Brown Leather Backpack</h3><p class="price">₹1,299</p><input type="checkbox" id="b3"><label for="b3"></label></article>
+  <article><div class="bag clutch" style="--c:#8a3b5c"></div><h3>Black Leather Backpack</h3><p class="price">₹699</p><input type="checkbox" id="b4"><label for="b4"></label></article>
+  <article><div class="bag pack" style="--c:#4f6b4a"></div><h3>Trail Backpack</h3><p class="price">₹2,499</p><input type="checkbox" id="b5"><label for="b5"></label></article>
+  <article><div class="bag" style="--c:#b83f45"></div><h3>Travel Backpack</h3><p class="price">₹1,599</p><input type="checkbox" id="b6"><label for="b6"></label></article>
+  <div class="count"></div>
+</main>
+<footer id="contact">Contact: hello@example.com</footer>
+</body>
+</html>
